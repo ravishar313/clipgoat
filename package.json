@@ -1,0 +1,48 @@
+{
+  "name": "clipgoat",
+  "title": "Clipgoat",
+  "description": "Persist clipboard items you actually want to keep and fuzzy-search them later.",
+  "author": "ravi",
+  "license": "MIT",
+  "platforms": [
+    "macOS"
+  ],
+  "categories": [
+    "Productivity"
+  ],
+  "icon": "extension-icon.png",
+  "commands": [
+    {
+      "name": "index",
+      "title": "Clipgoat",
+      "description": "Search saved clips, inspect the current clipboard, and save what matters.",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "storageDirectory",
+      "title": "Storage Directory",
+      "description": "Optional folder for clips.json. Choose an iCloud Drive or Dropbox folder to sync across Macs.",
+      "type": "directory",
+      "required": false
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "latest",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.0.0"
+  },
+  "devDependencies": {},
+  "scripts": {
+    "dev": "ray develop",
+    "build": "ray build -e dist",
+    "helper:build": "node scripts/build-helper.mjs",
+    "icon": "node scripts/generate-icon.mjs",
+    "lint": "ray lint",
+    "publish": "ray publish",
+    "watcher": "node scripts/clipgoat-watcher.mjs",
+    "watcher:install": "node scripts/install-watcher.mjs",
+    "watcher:uninstall": "node scripts/uninstall-watcher.mjs"
+  }
+}
